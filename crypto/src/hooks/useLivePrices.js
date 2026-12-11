@@ -35,6 +35,9 @@ function startSSE() {
         // Initial snapshot — load all coins at once
         msg.coins.forEach((c) => { sharedPrices[c.id] = c; });
         notifyAll();
+        // Binance may be unreachable from the server (e.g. geo-blocked), leaving
+        // the snapshot empty — poll CoinGecko so the UI still shows data.
+        if (msg.coins.length === 0) startFallback();
       } else if (msg.type === "tick") {
         // Single coin update — merge price fields only
         const c = msg.coin;

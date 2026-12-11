@@ -2,5 +2,11 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
     "tailwindcss": "^4.1.17"
+  },
+  "name": "crypto-pulse",
+  "private": true,
+  "scripts": {
+    "build": "npm ci --prefix crypto && npm run build --prefix crypto && npm ci --prefix backend",
+    "start": "node backend/server.js"
   }
 }

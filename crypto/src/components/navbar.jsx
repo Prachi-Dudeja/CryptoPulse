@@ -1,4 +1,4 @@
-// src/components/Navbar.jsx
+// src/components/navbar.jsx
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getUser, isLoggedIn, logout } from "../utils/auth";

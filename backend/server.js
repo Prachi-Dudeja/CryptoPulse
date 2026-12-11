@@ -1,5 +1,8 @@
 import "dotenv/config";
 import express from "express";
+import path from "path";
+import fs from "fs";
+import { fileURLToPath } from "url";
 import cors from "cors";
 import { initDB } from "./database.js";
 import authRoutes from "./routes/auth.js";
@@ -35,6 +38,13 @@ app.use("/api/portfolio", portfolioRoutes);
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
+
+// ─── Frontend (built Vite app) ──────────────────────────────────────────
+const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../crypto/dist");
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(path.join(distDir, "index.html")));
+}
 
 // ─── 404 fallback ───────────────────────────────────────────────────────
 app.use((req, res) => {

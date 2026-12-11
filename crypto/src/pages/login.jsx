@@ -95,7 +95,7 @@
 // }
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import Navbar from "../components/navbar";
 import { login, loginUser } from "../utils/auth";
 
 export default function Login() {
